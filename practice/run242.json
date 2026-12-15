@@ -1,0 +1,366 @@
+{
+  "inputs": [
+    {
+      "time": 0,
+      "name": "Fire 3",
+      "mp": 10000,
+      "af": 0,
+      "ui": 0,
+      "cast": 3.38,
+      "sc": 0,
+      "tc": 0,
+      "para": 0
+    },
+    {
+      "time": 3.44,
+      "name": "Sharpcast",
+      "mp": 8000,
+      "af": 3,
+      "ui": 0,
+      "cast": 0,
+      "sc": 0,
+      "tc": 0,
+      "para": 0
+    },
+    {
+      "time": 4.1,
+      "name": "Thunder 3",
+      "mp": 8000,
+      "af": 3,
+      "ui": 0,
+      "cast": 2.42,
+      "sc": 1,
+      "tc": 0,
+      "para": 0
+    },
+    {
+      "time": 6.58,
+      "name": "Amplifier",
+      "mp": 7600,
+      "af": 3,
+      "ui": 0,
+      "cast": 0,
+      "sc": 0,
+      "tc": 1,
+      "para": 0
+    },
+    {
+      "time": 7.24,
+      "name": "Fire 4",
+      "mp": 7600,
+      "af": 3,
+      "ui": 0,
+      "cast": 2.71,
+      "sc": 0,
+      "tc": 1,
+      "para": 0
+    },
+    {
+      "time": 10.01,
+      "name": "Fire 4",
+      "mp": 6000,
+      "af": 3,
+      "ui": 0,
+      "cast": 2.71,
+      "sc": 0,
+      "tc": 1,
+      "para": 0
+    },
+    {
+      "time": 12.78,
+      "name": "Despair",
+      "mp": 4400,
+      "af": 3,
+      "ui": 0,
+      "cast": 2.9,
+      "sc": 0,
+      "tc": 1,
+      "para": 0
+    },
+    {
+      "time": 15.74,
+      "name": "Xenoglossy",
+      "mp": 0,
+      "af": 3,
+      "ui": 0,
+      "cast": 0,
+      "sc": 0,
+      "tc": 1,
+      "para": 0
+    },
+    {
+      "time": 16.4,
+      "name": "Transpose",
+      "mp": 0,
+      "af": 3,
+      "ui": 0,
+      "cast": 0,
+      "sc": 0,
+      "tc": 1,
+      "para": 0
+    },
+    {
+      "time": 17.06,
+      "name": "Sharpcast",
+      "mp": 0,
+      "af": 0,
+      "ui": 1,
+      "cast": 0,
+      "sc": 0,
+      "tc": 1,
+      "para": 1
+    },
+    {
+      "time": 18.16,
+      "name": "Paradox",
+      "mp": 3200,
+      "af": 0,
+      "ui": 1,
+      "cast": 0,
+      "sc": 1,
+      "tc": 1,
+      "para": 1
+    },
+    {
+      "time": 20.58,
+      "name": "Thunder 3",
+      "mp": 7900,
+      "af": 0,
+      "ui": 2,
+      "cast": 0,
+      "sc": 1,
+      "tc": 1,
+      "para": 0
+    },
+    {
+      "time": 21.4,
+      "name": "Transpose",
+      "mp": 7900,
+      "af": 0,
+      "ui": 2,
+      "cast": 0,
+      "sc": 0,
+      "tc": 1,
+      "para": 0
+    },
+    {
+      "time": 23,
+      "name": "Fire 3",
+      "mp": 7900,
+      "af": 1,
+      "ui": 0,
+      "cast": 3.38,
+      "sc": 0,
+      "tc": 1,
+      "para": 0
+    },
+    {
+      "time": 26.44,
+      "name": "Fire 4",
+      "mp": 3900,
+      "af": 3,
+      "ui": 0,
+      "cast": 2.71,
+      "sc": 0,
+      "tc": 1,
+      "para": 0
+    },
+    {
+      "time": 29.21,
+      "name": "Despair",
+      "mp": 2300,
+      "af": 3,
+      "ui": 0,
+      "cast": 2.9,
+      "sc": 0,
+      "tc": 1,
+      "para": 0
+    }
+  ],
+  "hits": [
+    {
+      "hit": 4.172,
+      "name": "Fire 3",
+      "base": 260,
+      "factors": [],
+      "potency": 260
+    },
+    {
+      "hit": 7.045,
+      "name": "Thunder 3",
+      "base": 50,
+      "factors": [
+        1.23
+      ],
+      "potency": 61.5
+    },
+    {
+      "hit": 8.588390153879004,
+      "name": "Thunder 3",
+      "base": 36.120000000000005,
+      "factors": [
+        1.23
+      ],
+      "potency": 44.427600000000005
+    },
+    {
+      "hit": 10.609,
+      "name": "Fire 4",
+      "base": 310,
+      "factors": [
+        1.23,
+        1.8
+      ],
+      "potency": 686.34
+    },
+    {
+      "hit": 11.588390153879004,
+      "name": "Thunder 3",
+      "base": 36.120000000000005,
+      "factors": [
+        1.23
+      ],
+      "potency": 44.427600000000005
+    },
+    {
+      "hit": 13.379,
+      "name": "Fire 4",
+      "base": 310,
+      "factors": [
+        1.23,
+        1.8
+      ],
+      "potency": 686.34
+    },
+    {
+      "hit": 14.588390153879004,
+      "name": "Thunder 3",
+      "base": 36.120000000000005,
+      "factors": [
+        1.23
+      ],
+      "potency": 44.427600000000005
+    },
+    {
+      "hit": 15.736,
+      "name": "Despair",
+      "base": 340,
+      "factors": [
+        1.23,
+        1.8
+      ],
+      "potency": 752.76
+    },
+    {
+      "hit": 16.37,
+      "name": "Xenoglossy",
+      "base": 880,
+      "factors": [
+        1.23
+      ],
+      "potency": 1082.4
+    },
+    {
+      "hit": 17.588390153879008,
+      "name": "Thunder 3",
+      "base": 36.120000000000005,
+      "factors": [
+        1.23
+      ],
+      "potency": 44.427600000000005
+    },
+    {
+      "hit": 18.784000000000002,
+      "name": "Paradox",
+      "base": 500,
+      "factors": [
+        1.23
+      ],
+      "potency": 615
+    },
+    {
+      "hit": 20.58839015387901,
+      "name": "Thunder 3",
+      "base": 36.120000000000005,
+      "factors": [
+        1.23
+      ],
+      "potency": 44.427600000000005
+    },
+    {
+      "hit": 21.605000000000004,
+      "name": "Thunder 3",
+      "base": 400,
+      "factors": [
+        1.23
+      ],
+      "potency": 492
+    },
+    {
+      "hit": 23.58839015387901,
+      "name": "Thunder 3",
+      "base": 36.120000000000005,
+      "factors": [
+        1.23
+      ],
+      "potency": 44.427600000000005
+    },
+    {
+      "hit": 26.588390153879008,
+      "name": "Thunder 3",
+      "base": 36.120000000000005,
+      "factors": [
+        1.23
+      ],
+      "potency": 44.427600000000005
+    },
+    {
+      "hit": 27.172000000000004,
+      "name": "Fire 3",
+      "base": 260,
+      "factors": [
+        1.23,
+        1.4
+      ],
+      "potency": 447.71999999999997
+    },
+    {
+      "hit": 29.588390153879008,
+      "name": "Thunder 3",
+      "base": 36.120000000000005,
+      "factors": [
+        1.23
+      ],
+      "potency": 44.427600000000005
+    },
+    {
+      "hit": 29.809,
+      "name": "Fire 4",
+      "base": 310,
+      "factors": [
+        1.23,
+        1.8
+      ],
+      "potency": 686.34
+    },
+    {
+      "hit": 32.166,
+      "name": "Despair",
+      "base": 340,
+      "factors": [
+        1.23,
+        1.8
+      ],
+      "potency": 752.76
+    },
+    {
+      "hit": 32.588390153879,
+      "name": "Thunder 3",
+      "base": 36.120000000000005,
+      "factors": [
+        1.23
+      ],
+      "potency": 44.427600000000005
+    }
+  ]
+}

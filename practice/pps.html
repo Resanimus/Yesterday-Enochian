@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>黑魔法师 · 6.58 PPS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101120;color:#f6f2ff;font:15px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1140px;margin:auto;padding:3vw}header,.row,nav,.numbers{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #43405e;padding-bottom:17px}h1{font-size:24px;margin:0}small,label,p,summary,th{color:#b5b5d3;font-size:13px}b,em{color:#c8adff;font-style:normal}article{padding:20px;background:#1b1d32;border:1px solid #363955;border-radius:15px;margin-top:16px}section{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}button,textarea,input{font:inherit;color:inherit;background:#101224;border:1px solid #484b69;border-radius:7px;padding:7px 10px}button,summary{cursor:pointer}button:hover,button.on{border-color:#c7abff;color:#e2d5ff;background:#34304e}button{font-size:13px}textarea{display:block;width:100%;margin:14px 0;resize:vertical;line-height:1.8;padding:12px}input{display:block;width:100%;margin-top:5px}label{flex:1;min-width:94px}nav{justify-content:flex-start;gap:7px}strong{font-size:clamp(25px,3vw,40px);display:block;letter-spacing:-1px}#pps{color:#90e6cf}#msg{padding:12px 0;color:#95ebd3;min-height:52px}#msg.err{color:#ffbc9e}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:8px;border-bottom:1px solid #353651}th{font-weight:400}td:nth-child(2),th:nth-child(2){text-align:left}.scroll{overflow:auto}#bar{display:flex;gap:2px;align-items:end;height:46px;margin:12px 0}#bar i{flex:1;min-width:0;border-radius:3px 3px 0 0}#keys{margin:10px 0}#keys button{padding:3px 7px}details{margin-top:9px}p{margin:8px 0}footer{margin:18px 0} @media(max-width:810px){section{display:block}article{padding:14px}h1{font-size:20px}main{padding:16px}header{gap:3px}}
+</style><main>
+<header><h1>黑魔法师　<b>威力 / 秒</b></h1><small>ENDWALKER　/　6.58　·　90 级单目标　·　离线</small></header>
+<section><article><nav><button id=ok>双移位</button><button id=bad>错开回蓝</button><button id=normal>标准轴片段</button><button id=clear>清空</button></nav>
+<textarea rows=4 id=line aria-label="技能序列" spellcheck=false></textarea>
+<div class=row><label>首个回蓝 Tick（秒）<input type=number min=0 max=3 step=.01 id=tick></label><label>基础 GCD（秒）<input type=number min=1.88 max=2.50 step=.01 value=2.42 id=gcd></label><label>统计时长（秒）<input type=number min=.001 max=3600 step=.001 id=duration></label></div>
+<small id=speedNote aria-live=polite></small>
+<details><summary>添加技能与等待时间</summary><nav id=keys></nav><p>按空格或逗号分隔。+0.5 表示时间从上一按键额外推进 0.5 秒，可与读条重叠。每个技能会自动等待 GCD、动作锁和该技能冷却结束。</p></details></article>
+<article><div class=numbers><div><small>有效 PPS</small><strong id=pps>—</strong></div><div><small>有效总威力</small><strong id=pot>—</strong></div><div><small>命中次数</small><strong id=count>—</strong></div></div>
+<div id=bar></div><small>按命中顺序排列　<span style="color:#ffa781">● 火</span>　<span style="color:#8abfff">● 冰</span>　<span style="color:#c8adff">● 其他</span></small>
+<div id=msg role=status></div><p>从 0 秒首次输入起算，按 [0, 时长) 内实际命中威力求和，再除以时长。空转计时，窗口外的雷跳和延迟命中不计。</p></article></section>
+<article><div class=row><nav><button id=actions>施法前状态</button><button id=damage>命中明细</button></nav><button id=save>导出当前表 CSV</button></div><div class=scroll><table><thead id=thead></thead><tbody id=rows></tbody></table></div></article>
+<footer><small>固定口径　·　满蓝、无初始资源。计天语、冰火与咏速对雷 DoT 的影响。禁随机触发，保留激情咏唱的必定触发。无装备伤害、暴直、团辅、药或随机伤害系数。</small>
+<details><summary>计算假设与来源</summary><p>按 6.x 末期 Black Mage in the Shell（miyehn，38c81a2，MIT）模型推演，非实机日志。施法税 0.06 秒、动作锁 0.66 秒、滑步窗口 0.5 秒，种子 hello. 固定雷与醒梦的时钟偏移。保留原引擎技能延迟，按未舍入威力累计，显示至多 6 位小数。范围技能只计主目标。霹雷和暴雷共享雷云、互相覆盖。霹雷的应用延迟采用本机动作表 34/30 秒。火状态下施放高烈炎后，核爆基础威力从 220 提高到 280，直至退出火状态。样本用于验证时序，不是最优起手或稳定循环基准。技能不可用时整串不评分。示例中 33.24 秒为固定观测窗。</p></details></footer></main>
+<script>
+/*LICENSE*/
+const modules={},cache={};function require(k){if(cache[k])return cache[k].exports;if(!modules[k])throw Error(k);const m=cache[k]={exports:{}};modules[k](m,m.exports,require);return m.exports}
+/*BUNDLE*/
+const $=id=>document.getElementById(id)
+const names={火1:'Fire',火3:'Fire 3',火4:'Fire 4',冰1:'Blizzard',冰3:'Blizzard 3',冰4:'Blizzard 4',雷3:'Thunder 3',霹雷:'Thunder 4',激情:'Sharpcast',移位:'Transpose',绝望:'Despair',异言:'Xenoglossy',悖论:'Paradox',三连:'Triplecast',即刻:'Swiftcast',魔纹:'Ley Lines',魔泉:'Manafont',详述:'Amplifier',灵极魂:'Umbral Soul',醒梦:'Lucid Dreaming',高冰冻:'High Blizzard 2',玄冰:'Freeze',高烈炎:'High Fire 2',核爆:'Flare'}
+const cn=x=>Object.keys(names).find(k=>names[k]===x)
+const sample='火3 激情 雷3 详述 火4 火4 绝望 异言 移位 激情 悖论 雷3 移位 火3 火4 绝望'
+const standard='火3 绝望 冰3 冰4 悖论 火3 火4 火4 火4 悖论 火4 火4 火4 绝望'
+let view=0, data=[],current=[],err='',idx=0,limit
+/*HARNESS*/
+function render(){
+ $('actions').className=view?'':'on';$('damage').className=view?'on':''
+ current=data[view];$('thead').innerHTML='<tr>'+current[0].map(x=>'<th>'+x+'</th>').join('')+'</tr>'
+ $('rows').innerHTML=current.slice(1).map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')
+}
+function speedForGcd(gcd){
+ const hundredths=Math.round(gcd*100)
+ if(!(gcd>=1.88 && gcd<=2.5 && Math.abs(gcd*100-hundredths)<1e-7))throw Error('基础 GCD 请填 1.88 至 2.50 秒，最多两位小数。')
+ const tier=Math.min(246,(250-hundredths)*4)
+ return 400+Math.ceil(tier*1900/130)
+}
+function calc(){
+ inputs=[];hits=[];err='';idx=0
+ $('speedNote').textContent=''
+ try{
+ const t=$('tick').valueAsNumber,b=$('gcd').valueAsNumber,s=speedForGcd(b);limit=$('duration').valueAsNumber
+ $('speedNote').textContent='基础 GCD '+b.toFixed(2)+' 秒，魔纹内约 '+(Math.floor(b*85+1e-7)/100).toFixed(2)+' 秒。按 90 级咏速 '+s+' 推算读条和雷伤，同一 GCD 可能对应多个咏速值。'
+ if(!(t>=0&&t<=3&&limit>=.001&&limit<=3600))throw Error('首跳需在 0 至 3 秒之间，统计时长需在 0.001 至 3600 秒之间。')
+ init(t,s)
+ const seq=$('line').value.trim().split(/[\s,，、]+/).filter(Boolean)
+ if(!seq.length||seq.length>500)throw Error('请输入 1 至 500 个技能或等待指令。')
+ for(const k of seq){
+ idx++
+ if(/^\+\d+(\.\d+)?$/.test(k)&&+k<=600){g.tick(+k);continue}
+ if(!Object.hasOwn(names,k))throw Error('第 '+idx+' 项无法识别，请从技能列表添加。')
+ press(names[k])
+ }
+ if(g.time<limit)g.tick(limit-g.time)
+ }catch(e){err=e.message}
+ let valid=hits.filter(h=>h.hit<limit)
+ let total=valid.reduce((n,h)=>n+h.potency,0)
+ $('pps').textContent=err?'—':(total/limit).toFixed(6)
+ $('pot').textContent=err?'—':round(total)
+ $('count').textContent=err?'—':valid.length
+ $('msg').className=err?'err':''
+ $('msg').textContent=err||('已计算 '+inputs.length+' 次按键，'+valid.filter(h=>(h.name==='Thunder 3'||h.name==='Thunder 4')&&h.base<50).length+' 次雷跳。'+(inputs.some(a=>a.time>=limit)?'部分按键在窗口外。':''))
+ $('bar').innerHTML=err?'':valid.map(h=>'<i title="'+h.hit+'s '+cn(h.name)+' '+round(h.potency)+'" style="height:'+Math.min(100,4+h.potency/12)+'%;background:'+(/Fire|Despair|Flare/.test(h.name)?'#ffa781':/Blizzard|Freeze/.test(h.name)?'#8abfff':'#c8adff')+'"></i>').join('')
+ data=[[['时间 / s','技能','读条 / s','MP','冰火','悖论','激情','雷云'],...inputs.map(a=>[a.time,cn(a.name),a.cast,a.mp,a.af?'火 '+a.af:a.ui?'冰 '+a.ui:'—',a.para,a.sc,a.tc])],[['命中 / s','技能','基础威力','倍率','有效威力'],...valid.map(h=>[round(h.hit),cn(h.name)+((h.name==='Thunder 3'||h.name==='Thunder 4')&&h.base<50?' · DoT':''),round(h.base),h.factors.join(' × ')||1,round(h.potency)])]]
+ render()
+}
+function preset(line,t,d){$('line').value=line;$('tick').value=t;$('duration').value=d;view=0;calc()}
+$('ok').onclick=()=>preset(sample,2.5,33.24);$('bad').onclick=()=>preset(sample,1.2,33.24);$('normal').onclick=()=>preset(standard,1.2,40)
+$('clear').onclick=()=>{$('line').value='';calc()}
+for(const k of [...Object.keys(names),'+0.5']){let b=document.createElement('button');b.textContent=k;b.onclick=()=>{$('line').value=($('line').value+' '+k).trim();calc()};$('keys').append(b)}
+for(const k of ['tick','gcd','duration','line'])$(k).oninput=calc
+$('actions').onclick=()=>{view=0;render()};$('damage').onclick=()=>{view=1;render()}
+$('save').onclick=()=>{const a=document.createElement('a');a.download=view?'hits.csv':'actions.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+current.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('ok').click()
+</script></html>
