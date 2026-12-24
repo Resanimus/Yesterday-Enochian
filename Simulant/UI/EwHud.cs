@@ -29,6 +29,19 @@ namespace Simulant.UI
             Model=model;
             host=owner;
             var cfg=host.Configuration;
+            if (model.Virtual != null)
+            {
+                pieces.Add(new EwVirtualBar(model,cfg.EwVirtualBounds,host.SaveEwBounds));
+                pieces.Add(new EwClockForm(model,host.PlayerActions,cfg.EwClockBounds,host.SaveEwBounds));
+                pieces.Add(new EwTickForm(model,cfg.EwTickBounds,host.SaveEwBounds));
+                pieces.Add(new EwElementForm(model,cfg.EwElementBounds,host.SaveEwBounds));
+                pieces.Add(new EwTargetForm(model,cfg.EwTargetBounds,host.SaveEwBounds));
+                Add(3574,cfg.EwTrialSharpBounds);
+                Add(25797,cfg.EwCastBounds);
+                timer.Tick+=Refresh;
+                timer.Start();
+                return;
+            }
             // Hidden pieces remain reachable in layout mode even when all are off.
             pieces.Add(new EwClockForm(model,host.PlayerActions,cfg.EwClockBounds,host.SaveEwBounds));
             pieces.Add(new EwTickForm(model,cfg.EwTickBounds,host.SaveEwBounds));
@@ -58,7 +71,8 @@ namespace Simulant.UI
         {
             try
             {
-                if (host.Disposed || host.PlayerActions.EncounterEntities?.Ew!=Model || !host.IsGameForeground)
+                if (host.Disposed || host.PlayerActions.EncounterEntities?.Ew!=Model || !host.IsGameForeground ||
+                    (Model.Virtual!=null && (!Model.Virtual.Active || !host.FirewallEnabled || host.IsSwitchingTerritory)))
                 {
                     editSince=null;
                     game=Rectangle.Empty;
@@ -87,7 +101,7 @@ namespace Simulant.UI
                 if (!chord) editSince=null;
                 else if (!editSince.HasValue) editSince=ticks;
                 bool edit=editSince.HasValue && unchecked(ticks-editSince.Value)>=350;
-                double now=host.PlayerActions.EwNow;
+                double now=Model.Virtual?.Clock() ?? host.PlayerActions.EwNow;
                 foreach(var part in pieces) part.Present(game,edit,now);
             }
             catch(Exception ex)
@@ -128,7 +142,7 @@ namespace Simulant.UI
             // The retired 3574 row now points to the unused-action placeholder (786).
             icon=id==3574 ? GameIcon.Load(data,2657) : GameIcon.LoadAction(data,id);
             if (!bar) return;
-            foreach(uint spell in new uint[]{141,142,152,153,154,159,162,3576,3577,7420,16505,25794,25795})
+            foreach(uint spell in new uint[]{141,142,152,153,154,159,162,3576,3577,7420,16505,25794,25795,25880})
             {
                 try { spells[spell]=GameIcon.LoadAction(data,spell); }
                 catch(Exception e) { EwTrace.Write($"[EW658] HUD icon {spell} {e.GetType().Name}"); }
@@ -137,7 +151,7 @@ namespace Simulant.UI
         }
 
         internal static bool CastVisible(uint spell,double duration,double remaining)
-            => Legacy658.IsSpell(spell) && duration>0 && remaining>0 && remaining<=duration+.001;
+            => (spell==25880||Legacy658.IsSpell(spell)) && duration>0 && remaining>0 && remaining<=duration+.001;
 
         protected override void Dispose(bool disposing)
         {

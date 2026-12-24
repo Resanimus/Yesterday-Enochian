@@ -11,6 +11,9 @@ namespace Simulant.UI
         internal const uint TickId=1;
         internal const uint ElementId=2;
         internal const uint PpsId=3;
+        internal const uint VirtualId=4;
+        internal const uint TargetId=5, TrialSharpId=6;
+        protected bool FloatingSharp=>id==3574 && model?.Virtual!=null;
         protected static readonly Color KeyColor=Color.FromArgb(2,1,4);
         private bool Slot => id==153 || id==7420 || id==3574;
         private CheckBox visibility;
@@ -40,6 +43,8 @@ namespace Simulant.UI
             using(var pen=new Pen(Color.Salmon,2))
                 g.DrawRectangle(pen,1,1,Width-2,Height-2);
             string name=id==PanelId?"面板":id==TickId?"跳蓝":id==ElementId?"冰火":id==PpsId?"PPS":id==25797?"咏唱":id==153?"暴雷":id==7420?"霹雷":"激情";
+            if (id==VirtualId) name="独立技能栏";
+            if (id==TargetId) name="目标状态";
             var label=Width<120?name+"\n隐藏":name+"已隐藏 · 中键恢复";
             using(var font=new Font("Microsoft YaHei UI",Math.Max(8,Math.Min(13,Width/3)),FontStyle.Regular,GraphicsUnit.Pixel))
             using(var format=new StringFormat{Alignment=StringAlignment.Center,LineAlignment=StringAlignment.Center})
@@ -83,13 +88,29 @@ namespace Simulant.UI
             {
                 var p=base.CreateParams;
                 p.ExStyle|=0x08000000|0x80000|0x80; // no activation, layered, tool window
-                if (!editing) p.ExStyle|=0x20;
+                if (!editing && id!=VirtualId && !FloatingSharp) p.ExStyle|=0x20;
                 return p;
             }
         }
 
         internal static Rectangle Fit(uint key,Rectangle? bounds,Rectangle client)
         {
+            if(key==TargetId)
+            {
+                int w=Math.Min(client.Width,Math.Max(78,Math.Min(260,bounds?.Width??EwTargetForm.RowWidth)));
+                int h=Math.Min(client.Height,(int)Math.Round(w*(double)EwTargetForm.RowHeight/EwTargetForm.RowWidth));
+                int px=Math.Max(0,Math.Min(client.Width-w,bounds?.X??(client.Width/2+192)));
+                int py=Math.Max(0,Math.Min(client.Height-h,bounds?.Y??((int)(client.Height*.16)-h/2)));
+                return new Rectangle(client.X+px,client.Y+py,w,h);
+            }
+            if (key==VirtualId)
+            {
+                int w=Math.Min(client.Width,Math.Max(356,Math.Min(820,bounds?.Width??516)));
+                int h=Math.Min(client.Height,(int)Math.Round(w*376.0/516));
+                int px=Math.Max(0,Math.Min(client.Width-w,bounds?.X??((client.Width-w)/2)));
+                int py=Math.Max(0,Math.Min(client.Height-h,bounds?.Y??((int)(client.Height*.76)-h-44)));
+                return new Rectangle(client.X+px,client.Y+py,w,h);
+            }
             if (key==PpsId)
             {
                 int w=Math.Min(client.Width,Math.Max(108,Math.Min(390,bounds?.Width??142)));
@@ -131,6 +152,11 @@ namespace Simulant.UI
             int x=bounds?.X??(client.Width/2+(cast?-width/2:key==153?-width-5:key==7420?5:width+15));
             int middle=(int)(client.Height*.76);
             int y=bounds?.Y??((cast ? middle : Math.Min((int)(client.Height*.665),middle-106))-height/2);
+            if(key==TrialSharpId && !bounds.HasValue)
+            {
+                x=client.Width/2-BarWidth/2-width-16;
+                y=middle-height/2;
+            }
             x=Math.Max(0,Math.Min(client.Width-width,x));
             y=Math.Max(0,Math.Min(client.Height-height,y));
             return new Rectangle(client.Left+x,client.Top+y,width,height);
@@ -157,13 +183,18 @@ namespace Simulant.UI
             {
                 area=client;
                 var bounds=saved;
+                if(id==TickId && model.Virtual!=null && !bounds.HasValue)
+                    bounds=new Rectangle((area.Width-208)/2,(int)(area.Height*.936),208,20);
                 if (id==PanelId && !bounds.HasValue) bounds=new Rectangle((area.Width-Width)/2,Height*2/13,Width,Height);
-                Bounds=WindowFor(Fit(id,bounds,area));
+                Bounds=WindowFor(Fit(FloatingSharp?TrialSharpId:id,bounds,area));
             }
+            if(id==VirtualId && model.Virtual!=null) model.Virtual.Editing=edit;
             clock=now;
             if (visibility!=null && !visibility.IsDisposed) ShownInPlay=visibility.Checked;
             if (!editing && !ShownInPlay) { if(Visible) Hide(); return; }
             bool show=!bar || editing;
+            if(id==TargetId && !editing)
+                lock(model) show=model.Virtual!=null && model.Virtual.HasTargetEffect(now);
             if (id==ElementId && !editing)
                 lock(model) show=model.Element!=0 && model.Expires>Math.Max(now,model.Time);
             if (bar && !show)
@@ -179,6 +210,7 @@ namespace Simulant.UI
         internal void SuspendHud()
         {
             EndMove();
+            if(id==VirtualId && model.Virtual!=null) model.Virtual.Editing=false;
             if (Visible) Hide();
             area=Rectangle.Empty;
         }
@@ -228,7 +260,7 @@ namespace Simulant.UI
             var relative=FaceBounds;
             relative.Offset(-area.Left,-area.Top);
             saved=relative;
-            save?.Invoke(id,relative);
+            save?.Invoke(FloatingSharp?TrialSharpId:id,relative);
         }
 
         protected override void Dispose(bool disposing)

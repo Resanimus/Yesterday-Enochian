@@ -228,7 +228,7 @@ namespace Simulant.Simulation.Runtime.PlayerActions
                 default: return false;
             }
         }
-        internal static bool Handles(uint id) => IsSpell(id) || IsProxy(id) || id == 149 || id == 25796 || id == 16506 || id == 158 || id == 7562 || id == 3573;
+        internal static bool Handles(uint id) => IsSpell(id) || IsProxy(id) || id == Virtual658.Sharp || id == 149 || id == 25796 || id == 16506 || id == 158 || id == 7562 || id == 3573;
         internal static bool IsFire(uint id) => id == 141 || id == 152 || id == 3577 || id == 25794 || id == 162;
         internal static bool IsIce(uint id) => id == 142 || id == 154 || id == 3576 || id == 25795 || id == 159;
         internal double Cast(uint id, bool freeCast, double speed)
@@ -247,7 +247,7 @@ namespace Simulant.Simulation.Runtime.PlayerActions
             double adjusted = Math.Floor(seconds*speed*100+1e-7)/100;
             return (Element == -3 && IsFire(id)) || (Element == 3 && IsIce(id)) ? adjusted/2 : adjusted;
         }
-        private int Cost(uint id)
+        internal int Cost(uint id)
         {
             if (id == 16505) return Mp;
             if (id == 162) return Hearts>0 ? Mp*66/100 : Mp;
@@ -272,7 +272,7 @@ namespace Simulant.Simulation.Runtime.PlayerActions
             if ((id == 16507 || id == 7422) && Poly == 0) return "无通晓";
             if (id == 158 && FontRemaining>0) return $"魔泉冷却中，剩余 {FontRemaining:F2}s";
             if (id == 7562 && Time+.025 < lucidReady) return "醒梦冷却中";
-            if (IsProxy(id) && Charges < 1) return "激情咏唱无充能";
+            if ((IsProxy(id) || id == Virtual658.Sharp) && Charges < 1) return "激情咏唱无充能";
             return Mp < cost || ((id == 16505 || id == 162) && Mp < 800) ? "MP 不足" : null;
         }
         internal string Resolve(uint id) => ResolveQueued(id,IsThunder(id) && ThunderProc);
@@ -294,6 +294,7 @@ namespace Simulant.Simulation.Runtime.PlayerActions
                     LucidEnd = LucidStart+21;
                     lucidCount = 0;
                     break;
+                case Virtual658.Sharp:
                 case 157:
                     if (Charges-- == 2) chargeAt = Time + 30;
                     SharpEnd = Time+30;

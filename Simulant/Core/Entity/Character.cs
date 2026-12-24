@@ -160,6 +160,36 @@ namespace Simulant.Core.Entity
                 Native.Timeline.TimelineSequencer.PlayTimeline(timelineId);
         }
 
+        // A local cast is cancellable by movement. Never switch to AnimLock or
+        // take over a base pose owned by another feature.
+        internal long TryHoldCastPose(ushort timelineId)
+        {
+            if (Identity.Slot != 0 || (timelineId != 95 && timelineId != 107)) return 0;
+            lock (_baseTimelineGate)
+            {
+                var native = Native;
+                if (native.Mode != CharacterModes.Normal || native.Timeline.BaseOverride != 0) return 0;
+                native.Timeline.BaseOverride.Set(timelineId);
+                return ++_baseTimelineVersion;
+            }
+        }
+
+        internal bool CheckCastPose(ushort timelineId, long version, bool release)
+        {
+            lock (_baseTimelineGate)
+            {
+                if (version == 0 || version != _baseTimelineVersion || Identity.Slot != 0) return false;
+                var timeline = Native.Timeline;
+                if (timeline.BaseOverride != timelineId) return false;
+                if (release)
+                {
+                    timeline.BaseOverride.Set(0);
+                    _baseTimelineVersion++;
+                }
+                return true;
+            }
+        }
+
         public void PlayBaseTimeline(ushort timelineId, bool interrupt = true)
         {
             if (timelineId == 0)

@@ -26,6 +26,7 @@ namespace Simulant.UI
         private readonly OptionEditor _optionEditor;
         private FormEx.StaWindow<QuickControlForm> _quickControls;
         private EwHud _ewHud;
+        private static bool IsPractice(SimPresetBase p) => p is EwPractice || p is EwVirtualTrial;
         private bool _displayedRunning;
         private bool _displayedPendingCleanup;
         private bool _displayedReadyToStart;
@@ -86,8 +87,8 @@ namespace Simulant.UI
                 _lastAttempt = null;
 
             _preset = preset;
-            btnRetry.Text = preset is EwPractice ? "重置木桩" : "重复上场";
-            toolTip.SetToolTip(btnRetry, preset is EwPractice
+            btnRetry.Text = IsPractice(preset) ? "重置木桩" : "重复上场";
+            toolTip.SetToolTip(btnRetry, IsPractice(preset)
                 ? "清除当前木桩和资源，重置冷却、首跳和 PPS，再按当前设置开始。保留站位及界面布局。"
                 : "清理当前模拟，恢复本阶段场地和出生点，使用上一场的种子再次开始。");
 
@@ -228,13 +229,13 @@ namespace Simulant.UI
                     return;
                 }
 
-                if (preset is EwPractice && _host.EntityProvider.GetMyself()?.Job != Job.BLM)
+                if (IsPractice(preset) && _host.EntityProvider.GetMyself()?.Job != Job.BLM)
                 {
                     _host.LogWarning("6.58 黑魔练习需要黑魔法师。请先切换职业再开始。");
                     return;
                 }
 
-                bool resetPractice = retry && preset is EwPractice;
+                bool resetPractice = retry && IsPractice(preset);
                 StopCurrentSession();
                 _ewHud?.Dispose();
                 _ewHud = null;
@@ -250,7 +251,7 @@ namespace Simulant.UI
                 _session.Start();
                 _lastAttempt = (world, _session.RandomSeed);
                 _host.LogSim(FormattableString.Invariant($"本场模拟种子：{_session.RandomSeed}"));
-                if (resetPractice) _host.LogSim("[EW658] R13.1 已重置木桩，等待新一轮单桩就绪。");
+                if (resetPractice) _host.LogSim("[EW658] 已重置木桩，等待新一轮单桩就绪。");
             }
             catch (Exception ex)
             {
@@ -354,8 +355,8 @@ namespace Simulant.UI
 
             _host?.LogVerbose($"UpdateButtons: hasHost = {hasHost}, hasPreset = {hasPreset}, isRunning = {isRunning}");
             bool ready = hasHost && hasPreset && _preset.IsImplemented && _displayedReadyToStart;
-            btnStart.Enabled = ready && !(_preset is EwPractice && (isRunning || hasPendingCleanup));
-            btnRetry.Enabled = ready && _displayedReadyToRetry && (!(_preset is EwPractice) || isRunning || !hasPendingCleanup);
+            btnStart.Enabled = ready && !(IsPractice(_preset) && (isRunning || hasPendingCleanup));
+            btnRetry.Enabled = ready && _displayedReadyToRetry && (!IsPractice(_preset) || isRunning || !hasPendingCleanup);
             btnEnd.Enabled = hasHost && (isRunning || hasPendingCleanup || _preparingStart);
             lblRunState.Text = !hasPreset ? string.Empty : _preparingStart ? "准备下一轮" :
                 isRunning ? "模拟中" : hasPendingCleanup ? "等待清理" : btnStart.Enabled ? "可开始" : "等待就绪";

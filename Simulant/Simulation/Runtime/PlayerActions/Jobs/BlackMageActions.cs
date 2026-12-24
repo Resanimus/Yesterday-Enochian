@@ -127,6 +127,12 @@ namespace Simulant.Simulation.Runtime.PlayerActions.Jobs
                 gauge.EnochianTimer.Set(30000);
             }
 
+            if (ew?.Virtual != null)
+            {
+                // The trial already scales cast/GCD from its own circle, independently of VFX.
+                _leyLinesHaste.Clear();
+                return;
+            }
             if (TryGetLeyLines(player, out var leyLines) && leyLines.Contains(player))
             {
                 if (!HasStatus(player, StatusId.魔纹环))

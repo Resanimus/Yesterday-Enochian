@@ -39,7 +39,7 @@ namespace Simulant.UI
             return (int)Math.Round((1-Math.Min(remaining,1))*Steps);
         }
 
-        private static void Cooldown(Graphics g,int n,bool depleted)
+        internal static void Cooldown(Graphics g,int n,bool depleted)
         {
             if (n<0) return;
             using(var shade=new SolidBrush(Color.FromArgb(depleted?146:68,8,5,20)))
@@ -67,7 +67,7 @@ namespace Simulant.UI
             }
         }
 
-        private static void Label(Graphics g,string text,Font font,Color color,float x,float y,bool right=false)
+        internal static void Label(Graphics g,string text,Font font,Color color,float x,float y,bool right=false)
         {
             if (string.IsNullOrEmpty(text)) return;
             using(var style=StringFormat.GenericTypographic)
@@ -85,7 +85,7 @@ namespace Simulant.UI
 
         // Five dashes per edge. The top edge moves left, the left edge down.
         internal static float ProcOffset(double seconds) => (float)((seconds*4.74%1)*9.6);
-        private void Frame(Graphics g,bool lit,bool proc)
+        internal static void Frame(Graphics g,bool lit,bool proc,double clock)
         {
             using(var rim=new LinearGradientBrush(new Rectangle(0,0,50,50),
                 lit?Color.FromArgb(255,255,214):Color.FromArgb(202,191,180),
@@ -143,7 +143,7 @@ namespace Simulant.UI
                     Color.FromArgb(56,255,254,244),Color.Transparent,90f))
                     g.FillRectangle(gloss,0,0,50,10);
             }
-            Frame(g,lit,proc);
+            Frame(g,lit,proc,clock);
         }
 
         // Wide, hairline numerals at a fixed advance keep the timer stationary
@@ -247,7 +247,7 @@ namespace Simulant.UI
         {
             if(editing) { spell=25797;cast=2.42;left=1.06; }
             if (!CastVisible(spell,cast,left)) return;
-            string name=((BlackMageActions.ActionId)spell).ToString();
+            string name=(spell==25880?"催眠":((BlackMageActions.ActionId)spell).ToString());
             var face=spell==25797?icon:spells.TryGetValue(spell,out var other)?other:null;
             DrawIcon(g,face,name,false,-1,false,false);
             // Cover the original name and numbers too: the client can be displaying
@@ -277,6 +277,24 @@ namespace Simulant.UI
         }
 
         private bool paintReported;
+        protected override void WndProc(ref Message m)
+        {
+            if(FloatingSharp && m.Msg==0x21){m.Result=(IntPtr)3;return;}
+            base.WndProc(ref m);
+        }
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            if(!FloatingSharp || editing){base.OnMouseDown(e);return;}
+            var trial=model.Virtual;
+            if(e.Button==MouseButtons.Left && Visible && trial.Active && !trial.Editing &&
+                e.Y>=Height*6/63 && e.Y<Height*56/63)
+                trial.Submit?.Invoke(3574,"floating",0);
+        }
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            if(FloatingSharp)Cursor=editing?Cursors.SizeAll:Cursors.Hand;
+            base.OnMouseMove(e);
+        }
         protected override long KeyAppearance(double now)
         {
             if (bar || editing || dragging) return -1;
@@ -291,7 +309,8 @@ namespace Simulant.UI
                 }
                 double remaining=Math.Max(0,model.NextCharge-(now-model.Time));
                 return 2+CooldownFrame(remaining/30)+256L*(long)Math.Ceiling(remaining)
-                    +8192L*model.Charges+(model.SharpEnd>now?32768:0);
+                    +8192L*model.Charges+(model.SharpEnd>now?32768:0)
+                    +(FloatingSharp ? (long)Math.Ceiling(Math.Max(0,model.SharpEnd-now))*65536L : 0);
             }
         }
 
@@ -337,6 +356,7 @@ namespace Simulant.UI
                     else
                     {
                         DrawIcon(g,icon,"激情",charges==0,CooldownFrame(charge/30),sharp>0,false);
+                        if(FloatingSharp && sharp>0)Label(g,Math.Ceiling(sharp).ToString("0"),normal,Mint,49,0,true);
                         if (charges<2) Label(g,Math.Ceiling(charge).ToString("0"),number,Color.White,1,38);
                         var saveText=g.Save();
                         g.TranslateTransform(49,35);

@@ -1,4 +1,4 @@
-// 6.58 single-dummy timing comparison. No game input, no focus, no changes to hotbars.
+﻿// 6.58 single-dummy timing comparison. No game input, no focus, no changes to hotbars.
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -110,10 +110,10 @@ namespace Simulant.UI
             g.FillRectangle(_track,10.25f*s,.63f*s,3.2f*s,.31f*s);
             g.FillRectangle(_gold,10.25f*s,.63f*s,3.2f*s*(float)(1-Math.Min(30,recharge)/30),.31f*s);
             DrawRight(g,charges==2?"OK":recharge.ToString("F1"),_gold,16.2f*s,.4f*s);
-            DrawRight(g,"R13.1",_muted,20.35f*s,.4f*s);
+            DrawRight(g,Model.Virtual==null?"R13.1":"R15.0 α",_muted,20.35f*s,.4f*s);
             g.FillRectangle(_track,.7f*s,1.49f*s,19.6f*s,1);
             bool casting=cast>0 && cd>0;
-            string name=casting?((BlackMageActions.ActionId)spell).ToString():"咏唱";
+            string name=casting?(spell==25880?"催眠":((BlackMageActions.ActionId)spell).ToString()):"咏唱";
             Row(g,1.84f,name,Elapsed(cast,cd),casting?cd:0,_lilac,
                 counter:Model.CountDown && casting ? cast.ToString("00.00") : null);
             if(casting)
@@ -122,7 +122,7 @@ namespace Simulant.UI
                 EwSlideFrame.Draw(g,5*s,(int)(1.84f*s)+(s-h)/2,12*s,h,cd,cast);
             }
             var mismatch=baseMs>0 && !Legacy658.GcdMatches(Model.BaseGcd,baseMs);
-            Row(g,3.21f,gcd<=0?(mismatch?"实测 GCD":"基础 GCD"):sampled?"GCD":"GCD 估算",gcd,gcd>0?gd:0,_mint,
+            Row(g,3.21f,gcd<=0?(mismatch?"实测 GCD":"基础 GCD"):Model.Virtual!=null?"本地 GCD":sampled?"GCD":"GCD 估算",gcd,gcd>0?gd:0,_mint,
                 idle:mismatch?(baseMs/10/100.0).ToString("F2"):Model.BaseGcd>0?Model.BaseGcd.ToString("F2"):"装备");
             if(element<=0) stance=0;
             string phase=stance==0?"无属性":stance>0?"星极火":"灵极冰";

@@ -1,4 +1,4 @@
-using Advanced_Combat_Tracker;
+﻿using Advanced_Combat_Tracker;
 using Simulant.ACT;
 using Simulant.Core.Entity;
 using Simulant.Core.Zone;
@@ -70,6 +70,7 @@ namespace Simulant.Core
         internal bool IsInitializing { get; private set; }
         internal bool FirewallEnabled => FirewallService != null && FirewallService.IsEnabled;
         internal bool IsSwitchingTerritory => _ui?.IsSwitchingTerritory == true;
+        internal int EwGamePid => _entityProcess?.Id ?? 0;
         internal bool IsGameForeground => Utils.WindowFocus.IsProcessForeground(_entityProcess?.Id ?? 0);
         internal bool CanRunDebug => PluginReady && !IsInitializing && !Disposed && !IsSwitchingTerritory
             && (FirewallEnabled || Configuration.DeveloperMode);
@@ -618,7 +619,7 @@ namespace Simulant.Core
             PlayerActions = new SimActionService(this);
             Commands.Received += _ui.ReceiveSimulationCommand;
 
-            _statusLabel.Text = "仿生石 · 昨日天语 R13.1 已启动，等待 FFXIV 解析插件绑定游戏。";
+            _statusLabel.Text = "仿生石 · 昨日天语 R15.0 α 已启动，等待 FFXIV 解析插件绑定游戏。";
 
             _ = WatchGameProcessAsync();
             // This build has no release feed. Never replace the demo with an upstream binary.
@@ -753,6 +754,9 @@ namespace Simulant.Core
                 snapshot.EwClockBounds = Configuration.EwClockBounds;
                 snapshot.EwTickBounds = Configuration.EwTickBounds;
                 snapshot.EwPpsBounds = Configuration.EwPpsBounds;
+                snapshot.EwVirtualBounds = Configuration.EwVirtualBounds;
+                snapshot.EwTargetBounds = Configuration.EwTargetBounds;
+                snapshot.EwTrialSharpBounds = Configuration.EwTrialSharpBounds;
                 snapshot.EwElementBounds = Configuration.EwElementBounds;
                 snapshot.EwThunder4Bounds = Configuration.EwThunder4Bounds;
                 snapshot.EwThunderBounds = Configuration.EwThunderBounds;
@@ -808,6 +812,9 @@ namespace Simulant.Core
                         case 1: copy.EwTickBounds=bounds; break;
                         case 2: copy.EwElementBounds=bounds; break;
                         case 3: copy.EwPpsBounds=bounds; break;
+                        case 4: copy.EwVirtualBounds=bounds; break;
+                        case 5: copy.EwTargetBounds=bounds; break;
+                        case 6: copy.EwTrialSharpBounds=bounds; break;
                         case 7420: copy.EwThunder4Bounds=bounds; break;
                         case 25797: copy.EwCastBounds=bounds; break;
                         case 153: copy.EwThunderBounds=bounds; break;

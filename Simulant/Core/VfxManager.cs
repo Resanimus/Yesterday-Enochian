@@ -41,10 +41,10 @@ namespace Simulant.Core
                 owner, color, duration, cancellation: cancellation);
         }
 
-        internal static void ShowGroundEffect(string path, Vector3 position, float heading, object owner)
+        internal static void ShowGroundEffect(string path, Vector3 position, float heading, object owner, double? duration = null)
         {
             var rotation = Quaternion.CreateFromYawPitchRoll(heading, 0, 0);
-            ShowStaticCore(path, new Vector3(position.X, position.Z, position.Y), rotation, Vector3.One, owner, null);
+            ShowStaticCore(path, new Vector3(position.X, position.Z, position.Y), rotation, Vector3.One, owner, null, duration);
         }
 
         internal static void ShowStatic(string path, ResourceHandle resource, Vector3 position, Quaternion rotation,

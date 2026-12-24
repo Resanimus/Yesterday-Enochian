@@ -1,21 +1,27 @@
-﻿昨日天语 · Demo 0.1.0 · R13.1
-2026-12-16  /  基于 Simulant 的非官方社区改版
+昨日天语 · R15.0.1 预发布版
+2026-12-24  /  基于 Simulant 的非官方社区改版
 
 仿生石 Simulant
 https://github.com/MnFeN/Simulant
 基线 3211608b191f1d8010fe40cddd8f9b4e0cf43a07
-保留上游署名及 GPL-3.0-only 许可。对应源码.zip 内 work/r0 是本版完整项目树，包含 LICENSE、COPYING.md 和修改后的文件。构建依赖的两个子模块按构建说明单独获取。第三方组件和资源分别适用其原有许可，详见上游 COPYING.md、Lumina.ACT/THIRD_PARTY_NOTICES.md 和相关许可证。
+保留上游署名及 GPL-3.0-only 许可。对应源码.zip 根目录 是本版完整项目树，包含 LICENSE、COPYING.md 和修改后的文件。构建依赖的两个子模块按构建说明单独获取。第三方组件和资源分别适用其原有许可，详见上游 COPYING.md、Lumina.ACT/THIRD_PARTY_NOTICES.md 和相关许可证。
 
 Endwalker 黑魔模型
 https://github.com/miyehn/ffxiv-blm-rotation-endwalker
 基线 38c81a2a95c0d0a25f4fd2e471dc5e84d5f5138a
-Copyright (c) 2022 miyehn，MIT。用于 6.58 单目标职业状态模型及离线计算器。许可见 work/r1/LICENSE 和计算器内的说明。计算器另使用 seedrandom 3.0.5，Copyright 2019 David Bau，许可随 JS 一同保留。
+Copyright (c) 2022 miyehn，MIT。用于 6.58 单目标职业状态模型及离线计算器。许可见 practice/r1/LICENSE 和计算器内的说明。计算器另使用 seedrandom 3.0.5，Copyright 2019 David Bau，许可随 JS 一同保留。
 霹雷历史文本参考 https://ff14.huijiwiki.com/wiki/Action%3A7420
 
 相对仿生石基线的改动
 • 新增 90 级单桩与选择启用的 6.58 黑魔练习、职业状态、MP 时钟、冷却、技能映射和本地战斗日志。
 • 增加旧版施法显示、冰火计时、技能栏覆盖、实时 PPS、布局持久化和离线排轴计算器。
 • 更改预设、会话控制、配置读写、模拟技能处理和界面。其他职业和预设不启用 6.58 黑魔模型。
+
+R15.0.1 相对 R13.1 的改动
+• 将 6.58 职业结算与现版技能判定分离，提供独立技能栏、队列、演出与状态同步。新增默认关闭的绝望瞬发选项。
+• 新增旧版职业扩展入口与内置黑魔包，接入原有绝伊甸 P5 完整阶段（原机制作者阿洛）。角色威力不影响脚本血量。
+• 增加可选卫月桥接 EnochianKeys 0.1.0.1501，读取普通热键栏，临时同步图标、亮暗和雷云提示。构建引用 Dalamud API 15、FFXIVClientStructs、Lumina。桥接不包含这些依赖或游戏图标文件。
+• 发布包的 ACT 产品版本为 R15.0 α。项目原有许可和来源声明继续适用。
 
 R13.1 相对 R12 的改动
 • 分离 1083 黑魔预设，新增三套界面、独立 PPS、组件位置重置和预设配置迁移。移除三个覆盖图标的键位标注、输入框与旧标注配置。

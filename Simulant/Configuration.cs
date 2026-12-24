@@ -28,6 +28,12 @@ namespace Simulant
         public Rectangle? EwClockBounds { get; set; }
         public Rectangle? EwTickBounds { get; set; }
         public Rectangle? EwPpsBounds { get; set; }
+        public Rectangle? EwVirtualBounds { get; set; }
+        public Rectangle? EwTargetBounds { get; set; }
+        public Rectangle? EwTrialSharpBounds { get; set; }
+        public bool ShouldSerializeEwTargetBounds() => EwTargetBounds.HasValue;
+        public bool ShouldSerializeEwTrialSharpBounds() => EwTrialSharpBounds.HasValue;
+        public bool ShouldSerializeEwVirtualBounds() => EwVirtualBounds.HasValue;
         public bool ShouldSerializeEwPpsBounds() => EwPpsBounds.HasValue;
         public Rectangle? EwElementBounds { get; set; }
         public Rectangle? EwThunder4Bounds { get; set; }
@@ -85,6 +91,9 @@ namespace Simulant
                 EwClockBounds = EwClockBounds,
                 EwTickBounds = EwTickBounds,
                 EwPpsBounds = EwPpsBounds,
+                EwVirtualBounds = EwVirtualBounds,
+                EwTargetBounds = EwTargetBounds,
+                EwTrialSharpBounds = EwTrialSharpBounds,
                 EwElementBounds = EwElementBounds,
                 EwThunder4Bounds = EwThunder4Bounds,
                 EwThunderBounds = EwThunderBounds,
@@ -184,6 +193,7 @@ namespace Simulant
         internal void ClearEwLayout()
         {
             EwClockBounds = EwTickBounds = EwElementBounds = EwPpsBounds = null;
+            EwTargetBounds = EwTrialSharpBounds = null;
             EwThunderBounds = EwThunder4Bounds = EwSharpBounds = EwCastBounds = null;
         }
 

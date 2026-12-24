@@ -84,7 +84,7 @@ namespace Simulant.Content.Training
             };
         }
 
-        protected override void OnSoloReady(SimActor player)
+        protected override void OnSoloReady(SimActor player, SimActor dummy)
         {
             if (player.Entity.Job != Game.FFCS.Client.Game.Character.Job.BLM || player.Entity.Level != 90)
             {

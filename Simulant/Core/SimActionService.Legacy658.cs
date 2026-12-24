@@ -1,4 +1,4 @@
-// 2026-12-15. Only used by the opt-in level 90 training encounter.
+﻿// 2026-12-15. The opt-in pack retains its own rule level in a synced encounter.
 using Simulant.Core.Entity;
 using Simulant.Game;
 using Simulant.Game.FFCS.Client.Game;
@@ -16,7 +16,7 @@ namespace Simulant.Core
         internal Legacy658 ActiveEw(Character player)
         {
             var state = EncounterEntities?.Ew;
-            return state != null && Enabled && player.Job == Job.BLM && player.Level == 90 ? state : null;
+            return state != null && Enabled && player.Job == Job.BLM && player.Level == state.EncounterLevel ? state : null;
         }
         internal double EwNow => _scheduler?.ElapsedSeconds ?? 0;
         private (GameConnection Connection, EntityIdentity Player, Legacy658 Owner, int Before, int Applied)? _ewSpeed;
@@ -42,7 +42,7 @@ namespace Simulant.Core
             var state = ActiveEw(player);
             if (_ewSpeed.HasValue && (_ewSpeed.Value.Owner != state || _ewSpeed.Value.Player != player.Identity))
                 RestoreEwSpeed();
-            if (state == null || state.SpeedSampled || _ewSpeed.HasValue || !GameInterop.IsReady ||
+            if (state == null || state.Virtual != null || state.SpeedSampled || _ewSpeed.HasValue || !GameInterop.IsReady ||
                 ActionManager.GetAdjustedRecastTimeFuncPtr == IntPtr.Zero) return;
             var ps = PlayerState.Instance();
             var speed = ps.GetAttribute(PlayerAttribute.SpellSpeed);

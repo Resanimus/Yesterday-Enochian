@@ -1,0 +1,11 @@
+{
+  "Author": "Resanimus",
+  "Name": "昨日天语 · 热键栏桥接",
+  "InternalName": "EnochianKeys",
+  "AssemblyVersion": "0.1.0.1501",
+  "Description": "用于仿生石 6.58 黑魔本地练习，转发热键，同步暴雷与霹雷图标、亮暗和雷云边框。不修改保存的键位。",
+  "Punchline": "沿用游戏热键栏练习 6.58 黑魔。",
+  "ApplicableVersion": "any",
+  "DalamudApiLevel": 15,
+  "LoadPriority": 0
+}

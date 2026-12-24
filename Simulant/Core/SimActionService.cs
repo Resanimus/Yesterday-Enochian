@@ -288,6 +288,13 @@ namespace Simulant.Core
                     (request.ActionType != ActionType.Action && request.ActionType != ActionType.GeneralAction))
                     continue;
 
+                var trial = ActiveEw(player)?.Virtual;
+                if (trial != null)
+                {
+                    trial.NativeRejected(request.ActionId);
+                    player.RejectActionResult(request,572);
+                    continue;
+                }
                 if (RejectLockedAction(player, request))
                     continue;
 

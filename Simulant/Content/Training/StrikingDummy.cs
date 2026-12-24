@@ -78,7 +78,7 @@ namespace Simulant.Content.Training
                         actor.Entity.HitboxRadius = SheepHitboxRadius;
                         actor.SetPartyEnmity(alsoSetCombatTarget: false, 100);
                         actor.FollowTopEnmity = EnmityFollowMode.FacingOnly;
-                        OnSoloReady(player);
+                        OnSoloReady(player,actor);
                         Observe(player, null);
                     }, maxHp: 99_999_999);
                 return;
@@ -103,7 +103,7 @@ namespace Simulant.Content.Training
             }
         }
 
-        protected virtual void OnSoloReady(SimActor player)
+        protected virtual void OnSoloReady(SimActor player, SimActor dummy)
             => _host.LogSim("[BLM90] 90 级单桩，当前版本技能。仅采样，不修改施法。");
 
         private void Observe(SimActor player, string previous)

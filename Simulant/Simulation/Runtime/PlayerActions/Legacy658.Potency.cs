@@ -22,7 +22,11 @@ namespace Simulant.Simulation.Runtime.PlayerActions
 
         private void AddPotency(double at,decimal amount)
         {
-            if (amount>0 && !double.IsNaN(ppsStart)) pendingHits.Add((at,amount));
+            if (amount>0 && !double.IsNaN(ppsStart))
+            {
+                pendingHits.Add((at,amount));
+                Virtual?.AddImpact(at,amount);
+            }
         }
 
         private void CapturePotency(uint id,bool thundercloud)

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0-windows</TargetFramework><OutputType>Exe</OutputType>
+  <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Dalamud/EnochianKeys/ProcDash.cs" Link="ProcDash.cs"/>
+    <Compile Include="../../Dalamud/EnochianKeys/ThunderFrames.cs" Link="ThunderFrames.cs"/>
+    <Compile Include="../../Dalamud/EnochianKeys/SlotTint.cs" Link="SlotTint.cs"/>
+    <Compile Include="../../Dalamud/EnochianKeys/HotbarView.cs" Link="HotbarView.cs"/>
+  </ItemGroup>
+</Project>

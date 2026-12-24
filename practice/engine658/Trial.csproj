@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>net10.0</TargetFramework>
+  <OutputType>Exe</OutputType>
+  <NoWarn>0649</NoWarn>
+ </PropertyGroup>
+ <ItemGroup>
+  <Compile Include="../../Simulant/Simulation/Runtime/PlayerActions/Legacy658*.cs" />
+  <Compile Include="../../Simulant/Simulation/Runtime/PlayerActions/Virtual658*.cs" />
+  <Compile Include="../../Simulant/Simulation/Runtime/PlayerActions/TrialVisuals.cs" />
+ </ItemGroup>
+</Project>
